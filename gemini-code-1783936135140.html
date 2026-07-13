@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Dr. I. Vinod Reddy | IIT Bhilai</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --accent-blue: #2563eb;
+            --border-light: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Profile Sidebar Layout */
+        aside {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .avatar-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px auto;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .profile-info .title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 2px;
+        }
+
+        .profile-info .dept, .profile-info .inst {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .profile-info .edu-tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e40af;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 12px 0 20px 0;
+        }
+
+        .contact-box {
+            border-top: 1px solid var(--border-light);
+            padding-top: 20px;
+            text-align: left;
+        }
+
+        .contact-box a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+            transition: color 0.2s ease;
+        }
+
+        .contact-box a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Main Content Panel */
+        main {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-light);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-blue);
+        }
+
+        /* Content elements styling */
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .timeline-list, .teaching-grid {
+            list-style: none;
+        }
+
+        .timeline-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-list li::before {
+            content: '•';
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        .timeline-list li strong {
+            color: #0f172a;
+        }
+
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .teaching-grid li {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .teaching-grid li::before {
+            content: '💻';
+            font-size: 0.95rem;
+        }
+
+        /* Publication Formats */
+        .pub-list {
+            list-style: none;
+            counter-reset: pub-counter;
+        }
+
+        .pub-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .pub-list li::before {
+            counter-increment: pub-counter;
+            content: counter(pub-counter) ".";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 600;
+            color: var(--accent-blue);
+            width: 25px;
+            text-align: right;
+        }
+
+        .pub-list li strong {
+            color: #0f172a;
+        }
+
+        .pub-journal {
+            font-style: italic;
+            color: #1e3a8a;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 860px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: relative;
+                top: 0;
+                width: 100%;
+            }
+            main {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Profile Side Panel -->
+        <aside>
+            <div class="avatar-placeholder">VR</div>
+            <div class="profile-info">
+                <h1>Dr. I. Vinod Reddy</h1>
+                <div class="title">Associate Professor</div>
+                <div class="dept">Department of CSE</div>
+                <div class="inst">IIT Bhilai</div>
+                <span class="edu-tag">Ph.D. IIT Gandhinagar</span>
+            </div>
+            
+            <div class="contact-box">
+                <a href="mailto:vinod@iitbhilai.ac.in?Subject=Inquiry">
+                    <span>📧</span> vinod@iitbhilai.ac.in
+                </a>
+                <a href="https://scholar.google.com/citations?user=gZi4ftkAAAAJ&hl=en" target="_blank">
+                    <span>🎓</span> Google Scholar Profile
+                </a>
+                <a href="https://dblp.org/pid/158/8471.html" target="_blank">
+                    <span>📊</span> dblp Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Stream -->
+        <main>
+            
+            <section id="research">
+                <h2>Research Interests</h2>
+                <div class="interest-tags">
+                    <span class="tag">Graph Algorithms</span>
+                    <span class="tag">Parameterized Complexity</span>
+                    <span class="tag">Combinatorics</span>
+                </div>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+                <ul class="timeline-list">
+                    <li><strong>PhD</strong>, Indian Institute of Technology Gandhinagar</li>
+                    <li><strong>MSc</strong>, University of Hyderabad</li>
+                </ul>
+            </section>
+
+            <section id="experience">
+                <h2>Professional Experience</h2>
+                <ul class="timeline-list">
+                    <li><strong>Feb 2026 – Present:</strong> Associate Professor, Department of CSE, IIT Bhilai</li>
+                    <li><strong>Dec 2018 – Feb 2026:</strong> Assistant Professor, Department of CSE, IIT Bhilai</li>
+                    <li><strong>Aug 2018 – Nov 2018:</strong> Assistant Professor, IIIT Vadodara, Gujarat</li>
+                    <li><strong>Jul 2011 – Jul 2012:</strong> Lecturer, RGUKT Basar, Telangana</li>
+                </ul>
+            </section>
+
+            <section id="teaching">
+                <h2>Teaching</h2>
+                <ul class="teaching-grid">
+                    <li>CS202: Algorithms-I</li>
+                    <li>CS252: Algorithms-II</li>
+                    <li>CS608: Advanced Graph Algorithms</li>
+                    <li>CS502: Graph Theory and Applications</li>
+                    <li>CS201: Discrete Structures-II</li>
+                    <li>CS101: Discrete Structures-I</li>
+                    <li>CS500: Science of Computing</li>
+                    <li>IT203: Algorithm and Problem Solving</li>
+                    <li>CS601: Design and Analysis of Algorithms</li>
+                </ul>
+            </section>
+
+            <section id="journals">
+                <h2>Journal Publications( latest)</h2>
+                <ul class="pub-list">
+                    <li>Sriram Bhyravarapu, Swati Kumari, I. Vinod Reddy: <strong>On the parameterized complexity of odd coloring</strong>, <span class="pub-journal">Journal of Graph Theory</span>, vol. 1082, 116074, 2026.</li>
+                    <li>Sriram Bhyravarapu, Swati Kumari, I. Vinod Reddy: <strong>Dynamic coloring on restricted graph classes</strong>, <span class="pub-journal">Theoretical Computer Science</span>, vol. 1043, 115260, 2025.</li>
+                    <li>Sriram Bhyravarapu, Tim A. Hartmann, Hung P. Hoang, Subrahmanyam Kalyanasundaram, I. Vinod Reddy: <strong>Conflict-Free Coloring: Graphs of Bounded Clique-Width and Intersection Graphs</strong>, <span class="pub-journal">Algorithmica</span>, 86(7), pp. 2250-2288, 2024.</li>
+                    <li>Sriram Bhyravarapu, Swati Kumari, I. Vinod Reddy: <strong>On locally identifying coloring of Cartesian product and tensor product of graphs</strong>, <span class="pub-journal">Discrete Applied Mathematics</span>, vol. 358, pp. 429-447, 2024.</li>
+                    <li>I. Vinod Reddy: <strong>On structural parameterizations of load coloring</strong>, <span class="pub-journal">Discrete Applied Mathematics</span>, vol. 342, pp. 181-189, 2024.</li>
+                </ul>
+            </section>
+
+            <section id="conferences">
+                <h2>Conference Publications( latest)</h2>
+                <ul class="pub-list">
+                    <li>Joydeep Patar, I. Vinod Reddy: <strong>On Odd Coloring of Graphs</strong>, <span class="pub-journal">Proceedings of the 12th International Conference on Algorithms and Discrete Applied Mathematics (CALDAM)</span>, pp. 378-391, 2026.</li>
+                    <li>Sriram Bhyravarapu, Swati Kumari, I. Vinod Reddy: <strong>On the Parameterized Complexity of Odd Coloring</strong>, <span class="pub-journal">Proceedings of the 11th International Conference on Algorithms and Discrete Applied Mathematics (CALDAM)</span>, pp. 60-72, 2025.</li>
+                    <li>Sriram Bhyravarapu, Swati Kumari, I. Vinod Reddy: <strong>On Locally Identifying Coloring of Graphs</strong>, <span class="pub-journal">Proceedings of the 9th International Conference on Algorithms and Discrete Applied Mathematics (CALDAM)</span>, pp. 147-158, 2023.</li>
+                    <li>Sriram Bhyravarapu, I. Vinod Reddy: <strong>On Structural Parameterizations of Star Coloring</strong>, <span class="pub-journal">Proceedings of the 9th International Conference on Algorithms and Discrete Applied Mathematics (CALDAM)</span>, pp. 159-171, 2023.</li>
+                    <li>Sriram Bhyravarapu, Swati Kumari, I. Vinod Reddy: <strong>Dynamic Coloring on Restricted Graph Classes</strong>, <span class="pub-journal">Proceedings of the 15th International Conference on Algorithms and Complexity (CIAC)</span>, pp. 112-126, 2023.</li>
+                    <li>I. Vinod Reddy: <strong>On Structural Parameterizations of Load Coloring</strong>, <span class="pub-journal">Proceedings of the 7th International Conference on Algorithms and Discrete Applied Mathematics (CALDAM)</span>, pp. 109-121, 2021.</li>
+                    <li>Sriram Bhyravarapu, Tim A. Hartmann, Subrahmanyam Kalyanasundaram, I. Vinod Reddy: <strong>Conflict-Free Coloring: Graphs of Bounded Clique Width and Intersection Graphs</strong>, <span class="pub-journal">Proceedings of the 32nd International Workshop on Combinatorial Algorithms (IWOCA)</span>, pp. 92-106, 2021.</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
